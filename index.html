@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Saltarín - ZX Spectrum Tribute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="crt-overlay"></div>
+    <div id="scanlines"></div>
+    <div id="game-container">
+      <div id="ui-layer">
+        <div id="start-screen" class="screen active">
+          <h1 class="blink">SALTARÍN</h1>
+          <p class="subtitle">ZX SPECTRUM 48K</p>
+          <div class="controls-info">
+            <p>CONTROLES:</p>
+            <p>← → : MOVER</p>
+            <p>ESPACIO : SALTAR</p>
+            <p>TOUCH : PANTALLA</p>
+          </div>
+          <button id="start-btn" class="retro-btn">PULSA START</button>
+        </div>
+        
+        <div id="game-over-screen" class="screen hidden">
+          <h1 class="blink-red">GAME OVER</h1>
+          <p>PUNTUACIÓN: <span id="final-score">0</span></p>
+          <button id="restart-btn" class="retro-btn">REINTENTAR</button>
+        </div>
+
+        <div id="hud" class="hidden">
+          <div class="hud-item">SCORE: <span id="score">000000</span></div>
+          <div class="hud-item">HI: <span id="high-score">000000</span></div>
+          <div class="hud-item">LIVES: <span id="lives">3</span></div>
+        </div>
+        
+        <div id="mobile-controls" class="hidden">
+          <div class="d-pad">
+            <button id="btn-left" class="control-btn">←</button>
+            <button id="btn-right" class="control-btn">→</button>
+          </div>
+          <button id="btn-jump" class="control-btn action-btn">JUMP</button>
+        </div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
